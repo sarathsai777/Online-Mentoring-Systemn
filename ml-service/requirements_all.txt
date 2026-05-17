@@ -1,0 +1,19 @@
+# ── app.py (FastAPI ML prediction service) ──────────────────────────────────
+# Updated versions with Python 3.13 compatible wheels
+fastapi>=0.109.0
+uvicorn>=0.27.0
+scikit-learn>=1.5.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.3.2
+pymongo>=4.6.1
+certifi>=2024.2.2
+pydantic>=2.6.1
+python-dotenv>=1.0.0
+
+# ── abuse_detector.py (Flask abuse detection service) ────────────────────────
+flask>=3.0.0
+flask-cors>=4.0.0
+transformers>=4.40.0
+# torch: CPU-only, Python 3.13 compatible (from PyTorch index)
+requests>=2.31.0

@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    /* Teal primary */
+    --primary: 172 66% 38%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 172 66% 55%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 20%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 48%;
+
+    --accent: 220 14% 90%;
+    --accent-foreground: 220 25% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 172 66% 38%;
+
+    --radius: 0.625rem;
+
+    /* Sidebar (dark navy) */
+    --sidebar-background: 222 35% 10%;
+    --sidebar-foreground: 220 20% 72%;
+    --sidebar-primary: 172 66% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 30% 16%;
+    --sidebar-accent-foreground: 220 20% 90%;
+    --sidebar-border: 222 25% 16%;
+    --sidebar-ring: 172 66% 45%;
+    --sidebar-muted: 220 15% 45%;
+
+    /* Status colors */
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 95% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 90% 55%;
+    --info-foreground: 0 0% 100%;
+
+    /* Chart colors */
+    --chart-1: 172 66% 42%;
+    --chart-2: 210 90% 55%;
+    --chart-3: 38 95% 50%;
+    --chart-4: 280 65% 58%;
+    --chart-5: 0 75% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(172 66% 38%), hsl(172 66% 52%));
+    --gradient-navy: linear-gradient(180deg, hsl(222 35% 10%), hsl(222 35% 7%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 20% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px 0 hsl(220 25% 10% / 0.08);
+    --shadow-md: 0 4px 16px -2px hsl(220 25% 10% / 0.10);
+    --shadow-lg: 0 12px 40px -4px hsl(220 25% 10% / 0.14);
+    --shadow-teal: 0 4px 20px -2px hsl(172 66% 38% / 0.25);
+  }
+
+  .dark {
+    --background: 222 35% 8%;
+    --foreground: 220 20% 90%;
+    --card: 222 30% 12%;
+    --card-foreground: 220 20% 90%;
+    --popover: 222 30% 12%;
+    --popover-foreground: 220 20% 90%;
+    --primary: 172 66% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 25% 18%;
+    --secondary-foreground: 220 20% 80%;
+    --muted: 222 25% 16%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 222 25% 18%;
+    --accent-foreground: 220 20% 85%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 25% 18%;
+    --input: 222 25% 18%;
+    --ring: 172 66% 45%;
+    --sidebar-background: 222 40% 7%;
+    --sidebar-foreground: 220 20% 65%;
+    --sidebar-primary: 172 66% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 30% 13%;
+    --sidebar-accent-foreground: 220 20% 88%;
+    --sidebar-border: 222 30% 13%;
+    --sidebar-ring: 172 66% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@layer components {
+  /* Stat card gradient variants */
+  .stat-card-teal {
+    background: linear-gradient(135deg, hsl(172 66% 38%), hsl(172 66% 50%));
+    color: white;
+    box-shadow: var(--shadow-teal);
+  }
+  .stat-card-blue {
+    background: linear-gradient(135deg, hsl(210 90% 50%), hsl(210 90% 65%));
+    color: white;
+    box-shadow: 0 4px 20px -2px hsl(210 90% 50% / 0.3);
+  }
+  .stat-card-amber {
+    background: linear-gradient(135deg, hsl(38 95% 48%), hsl(38 95% 60%));
+    color: white;
+    box-shadow: 0 4px 20px -2px hsl(38 95% 48% / 0.3);
+  }
+  .stat-card-purple {
+    background: linear-gradient(135deg, hsl(280 65% 52%), hsl(280 65% 65%));
+    color: white;
+    box-shadow: 0 4px 20px -2px hsl(280 65% 52% / 0.3);
+  }
+  .stat-card-red {
+    background: linear-gradient(135deg, hsl(0 72% 51%), hsl(0 72% 62%));
+    color: white;
+    box-shadow: 0 4px 20px -2px hsl(0 72% 51% / 0.3);
+  }
+
+  /* Chat bubble */
+  .chat-bubble-sent {
+    background: linear-gradient(135deg, hsl(172 66% 38%), hsl(172 66% 48%));
+    color: white;
+    border-radius: 18px 18px 4px 18px;
+  }
+  .chat-bubble-received {
+    @apply bg-card text-card-foreground;
+    border-radius: 18px 18px 18px 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Video call overlay */
+  .video-overlay {
+    background: linear-gradient(to top, hsl(222 35% 8% / 0.9), transparent);
+  }
+
+  /* Sidebar item active */
+  .sidebar-item-active {
+    background: hsl(172 66% 45% / 0.15);
+    color: hsl(var(--sidebar-primary));
+    border-right: 3px solid hsl(var(--sidebar-primary));
+  }
+
+  /* Badge variants */
+  .badge-success {
+    @apply bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-warning {
+    @apply bg-amber-100 text-amber-700 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-danger {
+    @apply bg-red-100 text-red-700 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-info {
+    @apply bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+  .badge-neutral {
+    @apply bg-muted text-muted-foreground text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+}
